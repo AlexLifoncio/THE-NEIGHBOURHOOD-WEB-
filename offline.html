@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sin conexión · The Neighbourhood Comunidad Fan.">
+    <meta name="theme-color" content="#0b0b0b">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+    <title>Sin conexión | The Neighbourhood</title>
+    <link rel="icon" type="image/png" href="img/icons/icon-192.png" sizes="192x192">
+    <script src="js/theme.js"></script>
+</head>
+<body data-page="offline">
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html">THE NBHD</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="pages/foro.html">Foro</a></li>
+                <li><a href="pages/noticias.html">Noticias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <h1>Sin conexión</h1>
+            <p class="auth-subtitle">No pudimos cargar esta página. Revisa tu conexión y vuelve a intentarlo.</p>
+            <button type="button" class="btn-action btn-block" onclick="window.location.reload()">Reintentar</button>
+            <p class="auth-footer"><a href="index.html">Volver al inicio</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Sitio Fan de The Neighbourhood.</p>
+    </footer>
+</body>
+</html>
