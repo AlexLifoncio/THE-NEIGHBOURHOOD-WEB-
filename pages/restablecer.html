@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crea una nueva contraseña para tu cuenta de fan de The Neighbourhood.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Nueva contraseña | The Neighbourhood</title>
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body data-page="restablecer">
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html">THE NBHD</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="login.html">Iniciar sesión</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <h1>Nueva contraseña</h1>
+            <p class="auth-subtitle">Define una contraseña nueva para tu cuenta. Debes abrir esta página desde el enlace enviado a tu correo.</p>
+
+            <form id="restablecer-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="restablecer-password">Nueva contraseña</label>
+                    <input type="password" id="restablecer-password" name="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres">
+                </div>
+                <div class="form-group">
+                    <label for="restablecer-confirm">Confirmar contraseña</label>
+                    <input type="password" id="restablecer-confirm" name="confirm" autocomplete="new-password" minlength="6" required placeholder="Repite tu contraseña">
+                </div>
+
+                <p class="auth-message" role="status" aria-live="polite"></p>
+
+                <button type="submit" class="btn-action btn-block">Cambiar contraseña</button>
+            </form>
+
+            <p class="auth-footer">¿El enlace no funciona? <a href="recuperar.html">Solicita otro</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Sitio Fan de The Neighbourhood.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
+</body>
+</html>

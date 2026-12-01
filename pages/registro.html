@@ -6,7 +6,14 @@
     <meta name="description" content="Crea tu cuenta en la comunidad de fans de The Neighbourhood.">
     <link rel="stylesheet" href="../css/styles.css">
     <title>Registro | The Neighbourhood</title>
-    <link rel="icon" type="image/png" href="../img/LOGO.jpg" sizes="64x64">
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
 </head>
 <body data-page="registro">
     <header>
@@ -15,6 +22,7 @@
             <ul class="nav-links">
                 <li><a href="../index.html">Inicio</a></li>
                 <li><a href="login.html">Iniciar sesión</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
             </ul>
         </nav>
     </header>
@@ -32,6 +40,7 @@
                 <div class="form-group">
                     <label for="registro-email">Correo electrónico</label>
                     <input type="email" id="registro-email" name="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
+                    <span class="form-hint">Te enviaremos un enlace para verificar tu cuenta.</span>
                 </div>
                 <div class="form-group">
                     <label for="registro-password">Contraseña</label>
@@ -58,5 +67,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase-client.js"></script>
     <script src="../js/auth.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
 </body>
 </html>

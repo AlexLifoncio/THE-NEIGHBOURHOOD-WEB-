@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mensajes privados y amigos de la comunidad de fans de The Neighbourhood.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Mensajes | The Neighbourhood</title>
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body data-page="mensajes">
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html">THE NBHD</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#albums">Discografía</a></li>
+                <li><a href="foro.html">Foro</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li id="nav-admin-link" hidden><a href="admin.html">Moderación</a></li>
+                <li><a href="login.html" id="nav-auth-link">Acceso</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="messages-main">
+        <div class="forum-hero">
+            <h1>Mensajes</h1>
+            <p>Habla en privado con otros fans. Solo puedes escribir a quienes hayan aceptado tu solicitud.</p>
+        </div>
+
+        <p id="messages-status" class="forum-message messages-status" role="status" aria-live="polite"></p>
+
+        <div class="messages-layout">
+            <aside class="messages-sidebar">
+                <div class="form-group">
+                    <label for="friend-search">Buscar fans</label>
+                    <input type="search" id="friend-search" placeholder="Nombre de usuario..." autocomplete="off">
+                </div>
+                <ul id="friend-results" class="friend-results" aria-live="polite"></ul>
+
+                <section>
+                    <h2 class="messages-title">Solicitudes pendientes</h2>
+                    <ul id="friend-requests" class="friend-requests" aria-live="polite"></ul>
+                </section>
+
+                <section>
+                    <h2 class="messages-title">Amigos</h2>
+                    <ul id="friends-list" class="friends-list" aria-live="polite"></ul>
+                </section>
+            </aside>
+
+            <section class="messages-panel">
+                <p id="chat-empty" class="chat-empty">Elige un amigo para empezar a chatear.</p>
+
+                <div id="chat" hidden>
+                    <header class="chat-head">
+                        <span id="chat-avatar" class="thread-avatar"></span>
+                        <div>
+                            <h2 id="chat-name"></h2>
+                            <p id="chat-status" class="form-hint"></p>
+                        </div>
+                        <button type="button" id="chat-remove" class="admin-btn admin-btn-danger">Eliminar amigo</button>
+                    </header>
+
+                    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+                    <form id="chat-form" class="chat-form">
+                        <div class="form-group">
+                            <label for="chat-input">Mensaje</label>
+                            <textarea id="chat-input" rows="2" maxlength="2000" required placeholder="Escribe un mensaje..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-action">Enviar</button>
+                    </form>
+
+                    <p id="chat-message" class="forum-message" role="status" aria-live="polite"></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Sitio Fan de The Neighbourhood.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/mensajes.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Foro de fans de The Neighbourhood: General, Discografía, Merch, Conciertos, Fan Art y Teorías.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Foro | The Neighbourhood</title>
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body data-page="foro">
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html">THE NBHD</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#albums">Discografía</a></li>
+                <li><a href="foro.html">Foro</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li id="nav-admin-link" hidden><a href="admin.html">Moderación</a></li>
+                <li><a href="login.html" id="nav-auth-link">Acceso</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="forum-main">
+        <div class="forum-hero">
+            <h1>Foro de fans</h1>
+            <p>Debate sobre la banda, comparte teorías y conecta con la comunidad.</p>
+        </div>
+
+        <div class="forum-container">
+            <p id="forum-session" class="forum-session"></p>
+            <p id="forum-auth-note" class="forum-auth-note" hidden>
+                Inicia sesión para crear hilos, responder y dar me gusta.
+                <a href="login.html">Entrar</a> · <a href="registro.html">Crear cuenta</a>
+            </p>
+
+            <div class="forum-toolbar">
+                <input type="search" id="forum-search" placeholder="Buscar hilos..." aria-label="Buscar hilos">
+                <button type="button" id="new-thread-toggle" class="btn-action" hidden>Nuevo hilo</button>
+            </div>
+
+            <div id="forum-categories" class="forum-categories" role="tablist" aria-label="Categorías del foro"></div>
+
+            <form id="new-thread-form" class="forum-form" hidden>
+                <h2>Crear hilo</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="thread-title">Título</label>
+                        <input type="text" id="thread-title" minlength="3" maxlength="120" required placeholder="¿De qué quieres hablar?">
+                    </div>
+                    <div class="form-group">
+                        <label for="thread-category">Categoría</label>
+                        <select id="thread-category" required></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="thread-content">Mensaje</label>
+                    <textarea id="thread-content" rows="5" maxlength="5000" required placeholder="Escribe tu mensaje..."></textarea>
+                </div>
+                <p class="forum-message" id="new-thread-message" role="status" aria-live="polite"></p>
+                <button type="submit" class="btn-action">Publicar hilo</button>
+            </form>
+
+            <p class="forum-message" id="forum-message" role="status" aria-live="polite"></p>
+
+            <section id="thread-list" class="thread-list" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <dialog id="thread-dialog" class="thread-dialog">
+        <button type="button" id="thread-close" class="dialog-close" aria-label="Cerrar">×</button>
+        <p class="forum-message" id="dialog-message" role="status" aria-live="polite"></p>
+        <div id="thread-detail"></div>
+        <form id="reply-form" class="forum-form reply-form" hidden>
+            <h3>Responder</h3>
+            <div class="form-group">
+                <label for="reply-content">Tu respuesta</label>
+                <textarea id="reply-content" rows="4" maxlength="3000" required></textarea>
+            </div>
+            <p class="forum-message" id="reply-message" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn-action">Publicar respuesta</button>
+        </form>
+    </dialog>
+
+    <dialog id="report-dialog" class="thread-dialog report-dialog">
+        <button type="button" id="report-close" class="dialog-close" aria-label="Cerrar">×</button>
+        <h2 class="detail-title">Reportar contenido</h2>
+        <p class="news-source" id="report-target"></p>
+        <form id="report-form" class="forum-form">
+            <div class="form-group">
+                <label for="report-reason">Motivo del reporte</label>
+                <textarea id="report-reason" rows="4" maxlength="500" required placeholder="Explica brevemente qué ocurre..."></textarea>
+            </div>
+            <p class="forum-message" id="report-message" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn-action">Enviar reporte</button>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>&copy; Sitio Fan de The Neighbourhood.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/foro.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
+</body>
+</html>

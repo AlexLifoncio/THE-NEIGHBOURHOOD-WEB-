@@ -6,7 +6,14 @@
     <meta name="description" content="Inicia sesión en la comunidad de fans de The Neighbourhood.">
     <link rel="stylesheet" href="../css/styles.css">
     <title>Iniciar sesión | The Neighbourhood</title>
-    <link rel="icon" type="image/png" href="../img/LOGO.jpg" sizes="64x64">
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
 </head>
 <body data-page="login">
     <header>
@@ -15,6 +22,7 @@
             <ul class="nav-links">
                 <li><a href="../index.html">Inicio</a></li>
                 <li><a href="registro.html">Registro</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
             </ul>
         </nav>
     </header>
@@ -34,7 +42,11 @@
                     <input type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="Tu contraseña">
                 </div>
 
+                <p class="auth-inline"><a href="recuperar.html">¿Olvidaste tu contraseña?</a></p>
+
                 <p class="auth-message" role="status" aria-live="polite"></p>
+
+                <button type="button" id="login-resend" class="btn-link" hidden>Reenviar correo de confirmación</button>
 
                 <button type="submit" class="btn-action btn-block">Iniciar sesión</button>
             </form>
@@ -50,5 +62,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase-client.js"></script>
     <script src="../js/auth.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
 </body>
 </html>

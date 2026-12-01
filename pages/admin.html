@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de moderación de la comunidad de The Neighbourhood: reportes, roles y suspensiones.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Moderación | The Neighbourhood</title>
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body data-page="admin">
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html">THE NBHD</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#albums">Discografía</a></li>
+                <li><a href="foro.html">Foro</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li id="nav-admin-link" hidden><a href="admin.html">Moderación</a></li>
+                <li><a href="login.html" id="nav-auth-link">Acceso</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-hero">
+            <h1>Moderación</h1>
+            <p>Gestiona reportes, roles y suspensiones de la comunidad.</p>
+        </div>
+
+        <p id="admin-message" class="forum-message admin-message" role="status" aria-live="polite"></p>
+
+        <section id="admin-guard" class="admin-guard" hidden>
+            <h2>Acceso restringido</h2>
+            <p id="admin-guard-text">No tienes permisos para acceder a este panel.</p>
+            <a class="news-link" href="perfil.html">Volver a mi perfil</a>
+        </section>
+
+        <div id="admin-panel" hidden>
+            <div class="admin-summary">
+                <article class="admin-summary-card">
+                    <span class="admin-summary-label">Tu rol</span>
+                    <strong id="admin-role">—</strong>
+                </article>
+                <article class="admin-summary-card">
+                    <span class="admin-summary-label">Reportes pendientes</span>
+                    <strong id="admin-pending-count">0</strong>
+                </article>
+                <article class="admin-summary-card">
+                    <span class="admin-summary-label">Usuarios visibles</span>
+                    <strong id="admin-users-count">0</strong>
+                </article>
+            </div>
+
+            <section class="news-section">
+                <div class="admin-toolbar">
+                    <h2>Reportes</h2>
+                    <div class="admin-filters" id="report-filters">
+                        <button type="button" class="category-chip active" data-report-filter="pendiente">Pendientes</button>
+                        <button type="button" class="category-chip" data-report-filter="resuelto">Resueltos</button>
+                        <button type="button" class="category-chip" data-report-filter="descartado">Descartados</button>
+                        <button type="button" class="category-chip" data-report-filter="todos">Todos</button>
+                    </div>
+                </div>
+                <div id="report-list" class="report-list"></div>
+            </section>
+
+            <section class="news-section">
+                <div class="admin-toolbar">
+                    <h2>Usuarios</h2>
+                    <input id="user-search" class="admin-search" type="search" placeholder="Buscar por nombre" maxlength="60" autocomplete="off">
+                </div>
+                <p class="news-source">Los roles se asignan al instante. Las suspensiones bloquean el acceso a la cuenta.</p>
+                <div id="user-list" class="user-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="ban-dialog" class="thread-dialog admin-dialog">
+        <button type="button" id="ban-close" class="dialog-close" aria-label="Cerrar">×</button>
+        <h2 class="detail-title">Suspender usuario</h2>
+        <p class="news-source" id="ban-target"></p>
+        <form id="ban-form" class="forum-form admin-form">
+            <div class="form-group">
+                <label for="ban-duration">Duración</label>
+                <select id="ban-duration">
+                    <option value="7">7 días</option>
+                    <option value="30" selected>30 días</option>
+                    <option value="90">90 días</option>
+                    <option value="permanente">Permanente</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ban-reason">Motivo</label>
+                <textarea id="ban-reason" rows="3" maxlength="500" required placeholder="Motivo de la suspensión..."></textarea>
+            </div>
+            <p class="forum-message" id="ban-message" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn-action">Aplicar suspensión</button>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>&copy; Sitio Fan de The Neighbourhood.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
+</body>
+</html>

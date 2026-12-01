@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Noticias de The Neighbourhood: próximas fechas, lanzamientos, Spotify y YouTube.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <title>Noticias | The Neighbourhood</title>
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body data-page="noticias">
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html">THE NBHD</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#albums">Discografía</a></li>
+                <li><a href="foro.html">Foro</a></li>
+                <li><a href="noticias.html">Noticias</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li id="nav-admin-link" hidden><a href="admin.html">Moderación</a></li>
+                <li><a href="login.html" id="nav-auth-link">Acceso</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="news-main">
+        <div class="news-hero">
+            <h1>Noticias</h1>
+            <p>Giras, lanzamientos y novedades de The Neighbourhood.</p>
+        </div>
+
+        <p id="news-feed-status" class="news-source" role="status" aria-live="polite" hidden></p>
+
+        <section class="news-section" id="tour">
+            <div class="news-section-head">
+                <h2>Próximas fechas</h2>
+                <span class="section-divider"></span>
+                <p class="news-source">Fechas de demostración: confirma siempre los eventos en los canales oficiales.</p>
+            </div>
+            <div id="tour-list" class="tour-list"></div>
+        </section>
+
+        <section class="news-section" id="releases">
+            <div class="news-section-head">
+                <h2>Lanzamientos</h2>
+                <span class="section-divider"></span>
+                <p class="news-source">Discografía de estudio y novedades musicales.</p>
+            </div>
+            <div id="release-list" class="release-grid"></div>
+        </section>
+
+        <section class="news-section" id="spotify">
+            <div class="news-section-head">
+                <h2>En Spotify</h2>
+                <span class="section-divider"></span>
+                <p class="news-source">Escucha al artista y descubre sus lanzamientos más recientes.</p>
+            </div>
+            <div class="embed-card">
+                <iframe id="spotify-embed" title="Reproductor de Spotify: The Neighbourhood" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div id="spotify-releases" class="release-grid" hidden></div>
+        </section>
+
+        <section class="news-section" id="youtube">
+            <div class="news-section-head">
+                <h2>En YouTube</h2>
+                <span class="section-divider"></span>
+                <p class="news-source">Vídeos y subidas recientes del canal oficial.</p>
+            </div>
+            <div class="embed-card">
+                <iframe id="youtube-embed" title="Vídeos de The Neighbourhood en YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div id="youtube-videos" class="video-grid" hidden></div>
+            <p class="news-source">
+                <a id="youtube-link" class="news-link" href="https://www.youtube.com/channel/UCDAXusYwRJpiSP2CHnXnVnw" target="_blank" rel="noopener noreferrer">Ver canal oficial en YouTube</a>
+            </p>
+        </section>
+
+        <section class="news-section" id="updates">
+            <div class="news-section-head">
+                <h2>Actualidad</h2>
+                <span class="section-divider"></span>
+                <p class="news-source">Novedades de la comunidad y de la página.</p>
+            </div>
+            <div id="news-list" class="news-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Sitio Fan de The Neighbourhood.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/noticias-datos.js"></script>
+    <script src="../js/noticias.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
+</body>
+</html>

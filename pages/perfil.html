@@ -6,7 +6,14 @@
     <meta name="description" content="Tu perfil en la comunidad de fans de The Neighbourhood.">
     <link rel="stylesheet" href="../css/styles.css">
     <title>Mi perfil | The Neighbourhood</title>
-    <link rel="icon" type="image/png" href="../img/LOGO.jpg" sizes="64x64">
+    <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="THE NBHD">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+    <script src="../js/theme.js"></script>
 </head>
 <body data-page="perfil">
     <header>
@@ -15,6 +22,8 @@
             <ul class="nav-links">
                 <li><a href="../index.html">Inicio</a></li>
                 <li><a href="../index.html#albums">Discografía</a></li>
+                <li><a href="mensajes.html">Mensajes</a></li>
+                <li id="nav-admin-link" hidden><a href="admin.html">Moderación</a></li>
             </ul>
         </nav>
     </header>
@@ -37,6 +46,33 @@
                 </div>
             </dl>
 
+            <section class="profile-section">
+                <h2>Favoritos</h2>
+                <dl class="profile-favorites">
+                    <div>
+                        <dt>Álbum favorito</dt>
+                        <dd id="profile-favorite-album">Sin elegir</dd>
+                    </div>
+                    <div>
+                        <dt>Canción favorita</dt>
+                        <dd id="profile-favorite-song">Sin elegir</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="profile-section">
+                <h2>Insignias</h2>
+                <ul id="profile-badges" class="badge-list"></ul>
+            </section>
+
+            <section class="profile-section">
+                <h2>Actividad reciente</h2>
+                <ul id="profile-activity" class="activity-list">
+                    <li class="activity-empty">Cargando actividad...</li>
+                </ul>
+                <p id="profile-activity-note" class="form-hint" hidden>Ejecuta supabase/profile-extras.sql para guardar el historial completo.</p>
+            </section>
+
             <p class="auth-message" role="status" aria-live="polite"></p>
 
             <form id="profile-form" class="auth-form profile-form">
@@ -47,6 +83,20 @@
                 <div class="form-group">
                     <label for="profile-bio-input">Bio</label>
                     <textarea id="profile-bio-input" rows="3" maxlength="280" placeholder="Cuéntanos qué te gusta de THE NBHD..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="profile-favorite-album-select">Álbum favorito</label>
+                    <select id="profile-favorite-album-select">
+                        <option value="">Sin elegir</option>
+                        <option value="I Love You.">I Love You. (2013)</option>
+                        <option value="Wiped Out!">Wiped Out! (2015)</option>
+                        <option value="The Neighbourhood">The Neighbourhood (2018)</option>
+                        <option value="Chip Chrome &amp; The Mono-Tones">Chip Chrome &amp; The Mono-Tones (2020)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="profile-favorite-song-input">Canción favorita</label>
+                    <input type="text" id="profile-favorite-song-input" maxlength="80" placeholder="ej. Sweater Weather">
                 </div>
                 <div class="form-group">
                     <label for="profile-avatar-file">Imagen de perfil</label>
@@ -69,5 +119,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase-client.js"></script>
     <script src="../js/auth.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script src="../js/nav.js"></script>
 </body>
 </html>
