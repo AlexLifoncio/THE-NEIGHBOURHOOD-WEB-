@@ -14,6 +14,7 @@
     <link rel="manifest" href="../manifest.json">
     <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
     <script src="../js/theme.js"></script>
+    <script src="../js/cookies.js"></script>
 </head>
 <body data-page="noticias">
     <header>
@@ -76,7 +77,7 @@
                 <p class="news-source">Vídeos y subidas recientes del canal oficial.</p>
             </div>
             <div class="embed-card">
-                <iframe id="youtube-embed" title="Vídeos de The Neighbourhood en YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                <iframe id="youtube-embed" title="Vídeos de The Neighbourhood en YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
             <div id="youtube-videos" class="video-grid" hidden></div>
             <p class="news-source">
