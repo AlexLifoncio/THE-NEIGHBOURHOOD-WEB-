@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Panel de moderación de la comunidad de The Neighbourhood: reportes, roles y suspensiones.">
+    <meta name="description" content="Panel de moderación de la comunidad de The Neighbourhood: reportes, roles, suspensiones y fechas de gira.">
     <link rel="stylesheet" href="../css/styles.css">
     <title>Moderación | The Neighbourhood</title>
     <link rel="icon" type="image/png" href="../img/icons/icon-192.png" sizes="192x192">
@@ -14,6 +14,7 @@
     <link rel="manifest" href="../manifest.json">
     <link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
     <script src="../js/theme.js"></script>
+    <script src="../js/contacto.js"></script>
     <script src="../js/cookies.js"></script>
 </head>
 <body data-page="admin">
@@ -35,7 +36,7 @@
     <main class="admin-main">
         <div class="admin-hero">
             <h1>Moderación</h1>
-            <p>Gestiona reportes, roles y suspensiones de la comunidad.</p>
+            <p>Gestiona reportes, roles, suspensiones y fechas de gira de la comunidad.</p>
         </div>
 
         <p id="admin-message" class="forum-message admin-message" role="status" aria-live="polite"></p>
@@ -83,6 +84,15 @@
                 <p class="news-source">Los roles se asignan al instante. Las suspensiones bloquean el acceso a la cuenta.</p>
                 <div id="user-list" class="user-list"></div>
             </section>
+
+            <section class="news-section">
+                <div class="admin-toolbar">
+                    <h2>Fechas de gira</h2>
+                    <button type="button" id="gira-new" class="admin-btn">Nueva fecha</button>
+                </div>
+                <p class="news-source">Los cambios se publican al instante en la página de noticias. Si la sección no carga, ejecuta supabase/gira.sql en Supabase.</p>
+                <div id="gira-list" class="gira-list"></div>
+            </section>
         </div>
     </main>
 
@@ -106,6 +116,47 @@
             </div>
             <p class="forum-message" id="ban-message" role="status" aria-live="polite"></p>
             <button type="submit" class="btn-action">Aplicar suspensión</button>
+        </form>
+    </dialog>
+
+    <dialog id="gira-dialog" class="thread-dialog admin-dialog">
+        <button type="button" id="gira-close" class="dialog-close" aria-label="Cerrar">×</button>
+        <h2 class="detail-title" id="gira-title">Nueva fecha</h2>
+        <form id="gira-form" class="forum-form admin-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gira-fecha">Fecha</label>
+                    <input id="gira-fecha" type="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="gira-ciudad">Ciudad</label>
+                    <input id="gira-ciudad" type="text" maxlength="80" required placeholder="Ciudad">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="gira-recinto">Recinto</label>
+                <input id="gira-recinto" type="text" maxlength="120" required placeholder="Recinto">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gira-estado">Estado</label>
+                    <input id="gira-estado" type="text" maxlength="60" required placeholder="Entradas disponibles">
+                </div>
+                <div class="form-group">
+                    <label for="gira-tipo">Tipo de estado</label>
+                    <select id="gira-tipo">
+                        <option value="disponible">Disponible</option>
+                        <option value="proximamente">Próximamente</option>
+                        <option value="agotado">Agotado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="gira-enlace">Enlace de entradas (opcional)</label>
+                <input id="gira-enlace" type="url" maxlength="300" placeholder="https://...">
+            </div>
+            <p class="forum-message" id="gira-message" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn-action">Guardar fecha</button>
         </form>
     </dialog>
 
